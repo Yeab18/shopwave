@@ -1,0 +1,54 @@
+:root {
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f4f5;
+  --border-hairline: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.18);
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --accent-primary: #c23b1c;
+  --accent-hover: #a63015;
+  --accent-foreground: #ffffff;
+  --status-success: #15803d;
+  --status-warning: #b45309;
+  --status-danger: #b91c1c;
+  --ease-ui-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --shadow-popover:
+    0 12px 28px -8px rgba(9, 9, 11, 0.12),
+    0 0 0 1px var(--border-hairline);
+}
+
+.dark {
+  --bg-canvas: #09090b;
+  --bg-surface: #111114;
+  --bg-subtle: #18181b;
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent-primary: #f05a36;
+  --accent-hover: #ff6e4b;
+  --accent-foreground: #09090b;
+  --status-success: #22c55e;
+  --status-warning: #f59e0b;
+  --status-danger: #ef4444;
+  --shadow-popover:
+    0 16px 36px -8px rgba(0, 0, 0, 0.55),
+    0 0 0 1px var(--border-hairline);
+}
+
+.motion-surface {
+  transition:
+    transform 180ms var(--ease-ui-out),
+    opacity 180ms var(--ease-ui-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-surface {
+    transition: opacity 120ms ease !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
