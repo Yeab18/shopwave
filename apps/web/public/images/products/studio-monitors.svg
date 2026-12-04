@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#F4F4F5"/>
+  <rect x="170" y="160" width="190" height="280" rx="12" fill="#18181B" stroke="#3F3F46" stroke-width="2"/>
+  <circle cx="265" cy="235" r="24" fill="#27272A" stroke="#71717A" stroke-width="2"/>
+  <circle cx="265" cy="340" r="54" fill="#27272A" stroke="#52525B" stroke-width="2"/>
+  <circle cx="265" cy="340" r="16" fill="#C23B1C"/>
+  <rect x="440" y="160" width="190" height="280" rx="12" fill="#18181B" stroke="#3F3F46" stroke-width="2"/>
+  <circle cx="535" cy="235" r="24" fill="#27272A" stroke="#71717A" stroke-width="2"/>
+  <circle cx="535" cy="340" r="54" fill="#27272A" stroke="#52525B" stroke-width="2"/>
+  <circle cx="535" cy="340" r="16" fill="#C23B1C"/>
+  <text x="170" y="120" fill="#52525B" font-family="monospace" font-size="14" letter-spacing="2">SONICFORM · NEARFIELD MONITORS</text>
+</svg>

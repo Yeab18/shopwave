@@ -9,6 +9,8 @@ out/
 dist/
 build/
 .turbo/
+*.tsbuildinfo
+apps/web/next-env.d.ts
 
 # Testing & coverage
 coverage/

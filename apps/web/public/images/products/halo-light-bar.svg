@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#111114"/>
+  <polygon points="150,245 650,245 730,490 70,490" fill="url(#beam)" opacity="0.22"/>
+  <defs>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#111114" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="135" y="220" width="530" height="24" rx="12" fill="#3F3F46" stroke="#52525B" stroke-width="1.5"/>
+  <rect x="355" y="190" width="90" height="32" rx="6" fill="#27272A"/>
+  <circle cx="615" cy="430" r="34" fill="#27272A" stroke="#52525B" stroke-width="2"/>
+  <circle cx="615" cy="430" r="8" fill="#F05A36"/>
+  <text x="135" y="140" fill="#A1A1AA" font-family="monospace" font-size="14" letter-spacing="2">LUMENLAB · CRI 97+ ASYMMETRIC OPTICS</text>
+</svg>

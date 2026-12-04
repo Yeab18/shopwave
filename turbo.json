@@ -6,6 +6,7 @@
     },
     "build": {
       "dependsOn": ["^db:generate", "^build"],
+      "passThroughEnv": ["DATABASE_URL", "REDIS_URL", "MEILISEARCH_HOST", "MEILISEARCH_ENABLED"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"]
     },
     "dev": {
