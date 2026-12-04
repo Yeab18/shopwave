@@ -6,12 +6,15 @@ import Link from 'next/link';
 import type { ProductDetailDto } from '@shopwave/modules';
 import { formatMoney, type CurrencyCode } from '@shopwave/shared';
 import { Badge, Button, Card } from '@shopwave/ui';
+import { useShop } from './shop-provider';
 
 export function ProductDetailView({ product }: { product: ProductDetailDto }) {
+  const { addToCart } = useShop();
   const [selectedVariantId, setSelectedVariantId] = useState(
     product.variants[0]?.id ?? '',
   );
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [adding, setAdding] = useState(false);
 
   const selectedVariant =
     product.variants.find((v) => v.id === selectedVariantId) ??
@@ -201,11 +204,21 @@ export function ProductDetailView({ product }: { product: ProductDetailDto }) {
               variant="primary"
               size="lg"
               className="w-full"
-              disabled={!selectedVariant || selectedVariant.availableStock <= 0}
+              disabled={
+                adding || !selectedVariant || selectedVariant.availableStock <= 0
+              }
+              onClick={async () => {
+                if (!selectedVariant) return;
+                setAdding(true);
+                await addToCart(selectedVariant.id, 1);
+                setAdding(false);
+              }}
             >
-              {selectedVariant && selectedVariant.availableStock > 0
-                ? 'Add to Cart (Phase 2 Cart API)'
-                : 'Currently Out of Stock'}
+              {adding
+                ? 'Adding...'
+                : selectedVariant && selectedVariant.availableStock > 0
+                  ? 'Add to Cart'
+                  : 'Currently Out of Stock'}
             </Button>
           </div>
 

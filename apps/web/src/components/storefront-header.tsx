@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { formatMoney, type CurrencyCode } from '@shopwave/shared';
 import { Badge, Button } from '@shopwave/ui';
+import { useShop } from './shop-provider';
 import { ThemeToggle } from './theme-toggle';
 
 interface SuggestItem {
@@ -23,6 +24,7 @@ export function StorefrontHeader({
   initialQuery?: string;
 }) {
   const router = useRouter();
+  const { user, cart, setDrawerOpen } = useShop();
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState(initialQuery);
   const [suggestions, setSuggestions] = useState<SuggestItem[]>([]);
@@ -201,11 +203,26 @@ export function StorefrontHeader({
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link href="/products" className="hidden sm:inline-flex">
-            <Badge tone="neutral">Catalog</Badge>
-          </Link>
-          <Button variant="primary" size="sm" aria-label="Shopping cart (0 items)">
-            Cart (0)
+          {user ? (
+            <Link href="/account" className="hidden sm:inline-flex">
+              <Badge tone="neutral">{user.name ?? user.email}</Badge>
+            </Link>
+          ) : (
+            <Link
+              href="/login"
+              className="hidden h-8 items-center rounded-md border border-[var(--border-hairline)] px-2.5 font-mono text-xs text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] sm:inline-flex"
+            >
+              Sign in
+            </Link>
+          )}
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={() => setDrawerOpen(true)}
+            aria-label={`Open shopping cart (${cart?.itemCount ?? 0} items)`}
+            className="tabular-nums"
+          >
+            Cart ({cart?.itemCount ?? 0})
           </Button>
         </div>
       </div>

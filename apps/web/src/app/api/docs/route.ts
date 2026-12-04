@@ -100,6 +100,100 @@ const openApiSpec = {
         },
       },
     },
+    '/auth/register': {
+      post: {
+        summary: 'Create customer account and merge guest cart',
+        tags: ['Auth'],
+        responses: { '201': { description: 'Registered and signed in' } },
+      },
+    },
+    '/auth/login': {
+      post: {
+        summary: 'Sign in with email/password and merge guest cart',
+        tags: ['Auth'],
+        responses: { '200': { description: 'Signed in' }, '401': { description: 'Invalid credentials' } },
+      },
+    },
+    '/auth/logout': {
+      post: {
+        summary: 'Revoke active session cookie',
+        tags: ['Auth'],
+        responses: { '200': { description: 'Signed out' } },
+      },
+    },
+    '/auth/me': {
+      get: {
+        summary: 'Return current authenticated user or null',
+        tags: ['Auth'],
+        responses: { '200': { description: 'Session user status' } },
+      },
+    },
+    '/auth/verify-email': {
+      post: {
+        summary: 'Confirm email verification token',
+        tags: ['Auth'],
+        responses: { '200': { description: 'Email verified' } },
+      },
+    },
+    '/auth/forgot-password': {
+      post: {
+        summary: 'Request password reset token',
+        tags: ['Auth'],
+        responses: { '200': { description: 'Reset requested' } },
+      },
+    },
+    '/auth/reset-password': {
+      post: {
+        summary: 'Complete password reset with token',
+        tags: ['Auth'],
+        responses: { '200': { description: 'Password updated' } },
+      },
+    },
+    '/cart': {
+      get: {
+        summary: 'Get server-validated cart with live price and stock checks',
+        tags: ['Cart'],
+        responses: { '200': { description: 'Validated cart' } },
+      },
+    },
+    '/cart/items': {
+      post: {
+        summary: 'Add or upsert cart line item',
+        tags: ['Cart'],
+        responses: { '200': { description: 'Updated cart' } },
+      },
+    },
+    '/cart/items/{id}': {
+      patch: {
+        summary: 'Set absolute cart line quantity (0 removes line)',
+        tags: ['Cart'],
+        responses: { '200': { description: 'Updated cart' } },
+      },
+      delete: {
+        summary: 'Remove cart line item',
+        tags: ['Cart'],
+        responses: { '200': { description: 'Updated cart' } },
+      },
+    },
+    '/cart/items/{id}/move-to-wishlist': {
+      post: {
+        summary: 'Move cart line item to signed-in user wishlist',
+        tags: ['Cart'],
+        responses: { '200': { description: 'Updated cart' } },
+      },
+    },
+    '/cart/discount': {
+      post: {
+        summary: 'Apply discount code to cart',
+        tags: ['Cart'],
+        responses: { '200': { description: 'Discount applied' } },
+      },
+      delete: {
+        summary: 'Clear discount code from cart',
+        tags: ['Cart'],
+        responses: { '200': { description: 'Discount removed' } },
+      },
+    },
   },
 };
 
