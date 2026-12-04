@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#F4F4F5"/>
+  <rect x="96" y="235" width="608" height="28" rx="4" fill="#6B4423"/>
+  <rect x="96" y="235" width="608" height="8" rx="2" fill="#8B5A2B"/>
+  <path d="M160 263 L160 365 L205 365 L205 263" stroke="#18181B" stroke-width="10" stroke-linecap="square"/>
+  <path d="M595 263 L595 365 L640 365 L640 263" stroke="#18181B" stroke-width="10" stroke-linecap="square"/>
+  <rect x="240" y="325" width="320" height="12" rx="2" fill="#27272A"/>
+  <circle cx="628" cy="249" r="5" fill="#C23B1C"/>
+  <text x="96" y="160" fill="#52525B" font-family="monospace" font-size="14" letter-spacing="2">ATELIER DESK · SOLID WALNUT · 110CM</text>
+</svg>

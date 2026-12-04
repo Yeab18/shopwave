@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#18181B"/>
+  <rect x="170" y="210" width="460" height="170" rx="14" fill="#27272A" stroke="#52525B" stroke-width="2"/>
+  <circle cx="260" cy="295" r="24" fill="#111114" stroke="#71717A" stroke-width="3"/>
+  <circle cx="335" cy="295" r="16" fill="#111114" stroke="#71717A" stroke-width="2.5"/>
+  <circle cx="520" cy="295" r="52" fill="#111114" stroke="#52525B" stroke-width="2"/>
+  <line x1="520" y1="295" x2="548" y2="262" stroke="#F05A36" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="435" cy="272" r="4" fill="#22C55E"/>
+  <text x="170" y="160" fill="#A1A1AA" font-family="monospace" font-size="14" letter-spacing="2">KURO HARDWARE · R2R BALANCED DAC</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#F4F4F5"/>
+  <rect x="260" y="140" width="280" height="330" rx="16" fill="#18181B" stroke="#3F3F46" stroke-width="2"/>
+  <circle cx="478" cy="196" r="26" fill="#27272A" stroke="#C23B1C" stroke-width="2.5"/>
+  <g fill="#27272A" stroke="#52525B" stroke-width="1">
+    <rect x="292" y="176" width="44" height="44" rx="5"/><rect x="346" y="176" width="44" height="44" rx="5"/>
+    <rect x="400" y="176" width="44" height="44" rx="5"/>
+    <rect x="292" y="232" width="44" height="44" rx="5"/><rect x="346" y="232" width="44" height="44" rx="5"/>
+    <rect x="400" y="232" width="44" height="44" rx="5"/><rect x="454" y="232" width="54" height="44" rx="5"/>
+    <rect x="292" y="288" width="44" height="44" rx="5"/><rect x="346" y="288" width="44" height="44" rx="5"/>
+    <rect x="400" y="288" width="44" height="44" rx="5"/><rect x="454" y="288" width="54" height="98" rx="5" fill="#C23B1C"/>
+    <rect x="292" y="344" width="44" height="44" rx="5"/><rect x="346" y="344" width="44" height="44" rx="5"/>
+    <rect x="400" y="344" width="44" height="44" rx="5"/>
+    <rect x="292" y="400" width="98" height="44" rx="5"/><rect x="400" y="400" width="108" height="44" rx="5"/>
+  </g>
+  <text x="260" y="108" fill="#52525B" font-family="monospace" font-size="14" letter-spacing="2">KURO HARDWARE · ROTARY MACROPAD</text>
+</svg>

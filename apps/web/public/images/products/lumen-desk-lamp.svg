@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#18181B"/>
+  <rect x="250" y="440" width="160" height="24" rx="4" fill="#3F3F46"/>
+  <line x1="330" y1="440" x2="330" y2="210" stroke="#52525B" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="330" cy="210" r="14" fill="#C23B1C"/>
+  <line x1="330" y1="210" x2="530" y2="175" stroke="#52525B" stroke-width="12" stroke-linecap="round"/>
+  <rect x="470" y="162" width="130" height="26" rx="13" fill="#27272A" stroke="#71717A" stroke-width="1.5"/>
+  <polygon points="480,188 590,188 640,420 430,420" fill="#FDE68A" opacity="0.14"/>
+  <text x="140" y="110" fill="#A1A1AA" font-family="monospace" font-size="14" letter-spacing="2">LUMENLAB · CANTILEVER TASK LAMP</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#E4E4E7"/>
+  <rect x="90" y="150" width="620" height="310" rx="20" fill="#27272A"/>
+  <rect x="104" y="164" width="592" height="282" rx="14" fill="#3F3F46" stroke="#52525B" stroke-dasharray="6 6" stroke-width="1.5"/>
+  <rect x="616" y="406" width="56" height="20" rx="3" fill="#C23B1C"/>
+  <text x="90" y="116" fill="#3F3F46" font-family="monospace" font-size="14" letter-spacing="2">ATELIER DESK · 4MM GERMAN MERINO FELT</text>
+</svg>
