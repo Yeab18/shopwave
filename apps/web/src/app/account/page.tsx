@@ -86,16 +86,16 @@ export default function AccountPage() {
 
               <Card className="p-4">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
-                  Hardware Storefront
+                  Order History
                 </p>
                 <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                  Browse curated keyboards, walnut stands, and audio gear.
+                  Track confirmed orders, status timelines, and invoices.
                 </p>
                 <Link
-                  href="/products"
+                  href="/orders"
                   className="mt-2 inline-block font-mono text-xs text-[var(--accent-primary)] hover:underline"
                 >
-                  Browse catalog →
+                  View orders →
                 </Link>
               </Card>
             </div>

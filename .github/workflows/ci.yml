@@ -69,7 +69,9 @@ jobs:
       - name: Typecheck all workspaces
         run: npm run typecheck
 
-      - name: Run unit tests
+      - name: Run unit & PostgreSQL integration tests
+        env:
+          RUN_DB_INTEGRATION_TESTS: 'true'
         run: npm run test
 
       - name: Build packages & Next.js app

@@ -194,6 +194,48 @@ const openApiSpec = {
         responses: { '200': { description: 'Discount removed' } },
       },
     },
+    '/checkout': {
+      post: {
+        summary: 'Start checkout, reserve stock for 15 minutes, and create Stripe PaymentIntent',
+        tags: ['Checkout'],
+        responses: { '201': { description: 'Checkout session created' }, '409': { description: 'Insufficient stock' } },
+      },
+    },
+    '/checkout/{id}': {
+      get: {
+        summary: 'Inspect checkout session state and linked order',
+        tags: ['Checkout'],
+        responses: { '200': { description: 'Checkout session' } },
+      },
+    },
+    '/checkout/{id}/quote': {
+      post: {
+        summary: 'Recalculate shipping, tax, and discount quote on an open checkout session',
+        tags: ['Checkout'],
+        responses: { '200': { description: 'Updated checkout quote' } },
+      },
+    },
+    '/webhooks/stripe': {
+      post: {
+        summary: 'Receive and idempotently process Stripe webhook events',
+        tags: ['Payments'],
+        responses: { '200': { description: 'Webhook accepted' }, '400': { description: 'Invalid signature' } },
+      },
+    },
+    '/orders': {
+      get: {
+        summary: 'List authenticated customer orders (cursor-paginated)',
+        tags: ['Orders'],
+        responses: { '200': { description: 'Customer orders' }, '401': { description: 'Unauthorized' } },
+      },
+    },
+    '/orders/{id}': {
+      get: {
+        summary: 'Get order details and status history',
+        tags: ['Orders'],
+        responses: { '200': { description: 'Order detail' }, '403': { description: 'Forbidden' } },
+      },
+    },
   },
 };
 
