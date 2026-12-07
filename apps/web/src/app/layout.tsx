@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { ShopProvider } from '@/components/shop-provider';
 import './globals.css';
 
 const sans = Plus_Jakarta_Sans({
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
-        {children}
+        <ShopProvider>{children}</ShopProvider>
       </body>
     </html>
   );
