@@ -6,5 +6,8 @@ export {
   commitReservationsForOrderTx,
   releaseReservationsForCheckoutTx,
   releaseExpiredReservations,
+  adminListInventory,
+  adminAdjustStock,
+  adjustInventorySchema,
   type ReserveItemInput,
 } from './service.js';

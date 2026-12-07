@@ -1,15 +1,21 @@
 import {
   CheckoutSessionStatus,
+  OrderStatus,
   PaymentStatus,
   Prisma,
   prisma,
 } from '@shopwave/db';
 import { AppError } from '@shopwave/shared';
+import { z } from 'zod';
+import { requireRole, type AuthSession } from '../identity/index.js';
 import {
   commitReservationsForOrderTx,
   releaseReservationsForCheckoutTx,
 } from '../inventory/index.js';
-import { createOrderFromCheckoutTx } from '../orders/index.js';
+import {
+  createOrderFromCheckoutTx,
+  transitionOrderStatusTx,
+} from '../orders/index.js';
 import { redeemDiscountTx } from '../promotions/index.js';
 import { getStripeClient, isRealStripeConfigured } from './stripe-client.js';
 
@@ -333,5 +339,97 @@ export async function confirmTestModeCheckout(params: {
     paymentIntentId: session.stripePaymentIntentId ?? `pi_sim_${session.id}`,
     amountCents: session.totalCents,
     currency: session.currency,
+  });
+}
+
+export const adminRefundOrderSchema = z.object({
+  reason: z.string().trim().min(2).max(240).default('Admin issued refund'),
+});
+
+export async function adminRefundOrder(
+  session: AuthSession | null,
+  orderId: string,
+  rawInput: z.input<typeof adminRefundOrderSchema>,
+  requestId?: string,
+) {
+  const authed = requireRole(session, ['admin', 'super_admin']);
+  const parsed = adminRefundOrderSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    throw new AppError('BAD_REQUEST', 'Invalid refund payload', 400);
+  }
+
+  const order = await prisma.order.findUnique({
+    where: { id: orderId },
+    include: {
+      payments: {
+        where: { status: PaymentStatus.succeeded },
+        take: 1,
+      },
+    },
+  });
+
+  if (!order) {
+    throw new AppError('NOT_FOUND', 'Order not found', 404);
+  }
+
+  const payment = order.payments[0];
+  if (!payment) {
+    throw new AppError(
+      'CONFLICT',
+      'Order has no succeeded payment eligible for refund',
+      409,
+    );
+  }
+
+  const stripe = getStripeClient();
+  let providerRefundId = `re_sim_${order.id.replace(/-/g, '')}`;
+  if (stripe && !payment.providerIntentId.startsWith('pi_sim_')) {
+    const refund = await stripe.refunds.create({
+      payment_intent: payment.providerIntentId,
+    });
+    providerRefundId = refund.id;
+  }
+
+  return prisma.$transaction(async (tx) => {
+    await tx.refund.create({
+      data: {
+        paymentId: payment.id,
+        providerRefundId,
+        amountCents: payment.amountCents,
+        reason: parsed.data.reason,
+        actorId: authed.user.id,
+      },
+    });
+
+    await tx.payment.update({
+      where: { id: payment.id },
+      data: { status: PaymentStatus.refunded },
+    });
+
+    const updatedOrder = await transitionOrderStatusTx(tx, {
+      orderId: order.id,
+      toState: OrderStatus.refunded,
+      actorId: authed.user.id,
+      reason: parsed.data.reason,
+      requestId,
+    });
+
+    await tx.auditLog.create({
+      data: {
+        actorId: authed.user.id,
+        action: 'payments.order_refunded',
+        entityType: 'order',
+        entityId: order.id,
+        metadata: {
+          paymentId: payment.id,
+          providerRefundId,
+          amountCents: payment.amountCents,
+          reason: parsed.data.reason,
+        },
+        requestId,
+      },
+    });
+
+    return { order: updatedOrder, providerRefundId };
   });
 }

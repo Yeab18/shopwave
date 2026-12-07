@@ -1,5 +1,7 @@
-import { Prisma, prisma } from '@shopwave/db';
+import { DiscountType, Prisma, prisma } from '@shopwave/db';
 import { AppError } from '@shopwave/shared';
+import { z } from 'zod';
+import { requireRole, type AuthSession } from '../identity/index.js';
 import type { QuoteDiscountInput } from '../pricing/index.js';
 
 export const PROMOTIONS_MODULE = 'promotions' as const;
@@ -83,5 +85,113 @@ export async function redeemDiscountTx(
       orderId: params.orderId,
       amountCents: params.amountCents,
     },
+  });
+}
+
+export const adminCreateDiscountSchema = z.object({
+  code: z
+    .string()
+    .trim()
+    .min(2)
+    .max(40)
+    .transform((s) => s.toUpperCase()),
+  type: z.enum(['percentage', 'fixed_amount']),
+  value: z.coerce.number().int().min(1),
+  minSubtotalCents: z.coerce.number().int().min(0).default(0),
+  maxUses: z.coerce.number().int().min(1).nullable().optional(),
+});
+
+export async function adminListDiscounts(session: AuthSession | null) {
+  requireRole(session, ['admin', 'super_admin']);
+  const rows = await prisma.discount.findMany({
+    orderBy: { createdAt: 'desc' },
+  });
+  return rows.map((d) => ({
+    id: d.id,
+    code: d.code,
+    type: d.type,
+    value: d.value,
+    minSubtotalCents: d.minSubtotalCents,
+    maxUses: d.maxUses,
+    usedCount: d.usedCount,
+    isActive: d.isActive,
+    createdAt: d.createdAt.toISOString(),
+  }));
+}
+
+export async function adminCreateDiscount(
+  session: AuthSession | null,
+  rawInput: z.input<typeof adminCreateDiscountSchema>,
+  requestId?: string,
+) {
+  const authed = requireRole(session, ['admin', 'super_admin']);
+  const parsed = adminCreateDiscountSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    throw new AppError(
+      'BAD_REQUEST',
+      'Invalid discount payload',
+      400,
+      parsed.error.flatten().fieldErrors,
+    );
+  }
+
+  try {
+    return await prisma.$transaction(async (tx) => {
+      const created = await tx.discount.create({
+        data: {
+          code: parsed.data.code,
+          type: parsed.data.type as DiscountType,
+          value: parsed.data.value,
+          minSubtotalCents: parsed.data.minSubtotalCents,
+          maxUses: parsed.data.maxUses ?? null,
+          isActive: true,
+        },
+      });
+      await tx.auditLog.create({
+        data: {
+          actorId: authed.user.id,
+          action: 'promotions.discount_created',
+          entityType: 'discount',
+          entityId: created.id,
+          metadata: { code: created.code, type: created.type, value: created.value },
+          requestId,
+        },
+      });
+      return created;
+    });
+  } catch (err) {
+    if (
+      err instanceof Prisma.PrismaClientKnownRequestError &&
+      err.code === 'P2002'
+    ) {
+      throw new AppError('CONFLICT', 'Discount code already exists', 409);
+    }
+    throw err;
+  }
+}
+
+export async function adminToggleDiscount(
+  session: AuthSession | null,
+  discountId: string,
+  isActive: boolean,
+  requestId?: string,
+) {
+  const authed = requireRole(session, ['admin', 'super_admin']);
+  return prisma.$transaction(async (tx) => {
+    const updated = await tx.discount.update({
+      where: { id: discountId },
+      data: { isActive },
+    });
+    await tx.auditLog.create({
+      data: {
+        actorId: authed.user.id,
+        action: 'promotions.discount_toggled',
+        entityType: 'discount',
+        entityId: discountId,
+        metadata: { code: updated.code, isActive },
+        requestId,
+      },
+    });
+    return updated;
   });
 }
