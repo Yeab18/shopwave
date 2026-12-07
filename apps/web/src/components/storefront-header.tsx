@@ -94,6 +94,46 @@ export function StorefrontHeader({
     );
   }
 
+  const isAdmin =
+    user?.role === 'admin' || user?.role === 'super_admin';
+
+  const searchDropdown =
+    open && suggestions.length > 0 ? (
+      <div
+        role="listbox"
+        aria-label="Search suggestions"
+        style={{ boxShadow: 'var(--shadow-popover)' }}
+        className="motion-surface absolute left-0 right-0 top-11 z-40 overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+      >
+        <ul className="divide-y divide-[var(--border-hairline)]">
+          {suggestions.map((item) => (
+            <li key={item.id}>
+              <Link
+                href={`/products/${item.slug}`}
+                onClick={() => setOpen(false)}
+                className="flex items-center justify-between gap-3 px-3 py-2.5 text-sm hover:bg-[var(--bg-subtle)]"
+              >
+                <div className="min-w-0">
+                  <p className="truncate font-medium text-[var(--text-primary)]">
+                    {item.title}
+                  </p>
+                  <p className="font-mono text-[11px] text-[var(--text-muted)]">
+                    {item.brand}
+                  </p>
+                </div>
+                <span className="shrink-0 font-mono text-xs font-medium tabular-nums text-[var(--text-primary)]">
+                  {formatMoney(
+                    item.priceCents,
+                    (item.currency as CurrencyCode) ?? 'USD',
+                  )}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ) : null;
+
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-8">
@@ -142,7 +182,7 @@ export function StorefrontHeader({
           </nav>
         </div>
 
-        <div className="relative flex-1 max-w-md">
+        <div className="relative hidden flex-1 max-w-md sm:block">
           <form onSubmit={handleSubmit} role="search">
             <label htmlFor="header-search" className="sr-only">
               Search hardware catalog
@@ -159,50 +199,20 @@ export function StorefrontHeader({
               placeholder="Search keyboards, walnut, DAC..."
               className="h-9 w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 pr-14 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
             />
-            <kbd className="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)] sm:inline-block">
+            <kbd className="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)] md:inline-block">
               ⌘K
             </kbd>
           </form>
-
-          {open && suggestions.length > 0 ? (
-            <div
-              role="listbox"
-              aria-label="Search suggestions"
-              style={{ boxShadow: 'var(--shadow-popover)' }}
-              className="motion-surface absolute left-0 right-0 top-11 z-40 overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
-            >
-              <ul className="divide-y divide-[var(--border-hairline)]">
-                {suggestions.map((item) => (
-                  <li key={item.id}>
-                    <Link
-                      href={`/products/${item.slug}`}
-                      onClick={() => setOpen(false)}
-                      className="flex items-center justify-between gap-3 px-3 py-2.5 text-sm hover:bg-[var(--bg-subtle)]"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate font-medium text-[var(--text-primary)]">
-                          {item.title}
-                        </p>
-                        <p className="font-mono text-[11px] text-[var(--text-muted)]">
-                          {item.brand}
-                        </p>
-                      </div>
-                      <span className="shrink-0 font-mono text-xs font-medium tabular-nums text-[var(--text-primary)]">
-                        {formatMoney(
-                          item.priceCents,
-                          (item.currency as CurrencyCode) ?? 'USD',
-                        )}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+          {searchDropdown}
         </div>
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
+          {isAdmin ? (
+            <Link href="/admin" className="hidden sm:inline-flex">
+              <Badge tone="accent">Admin</Badge>
+            </Link>
+          ) : null}
           {user ? (
             <Link href="/account" className="hidden sm:inline-flex">
               <Badge tone="neutral">{user.name ?? user.email}</Badge>
@@ -224,6 +234,28 @@ export function StorefrontHeader({
           >
             Cart ({cart?.itemCount ?? 0})
           </Button>
+        </div>
+      </div>
+
+      <div className="border-t border-[var(--border-hairline)] px-4 py-2 sm:hidden">
+        <div className="relative">
+          <form onSubmit={handleSubmit} role="search">
+            <label htmlFor="mobile-header-search" className="sr-only">
+              Search hardware catalog
+            </label>
+            <input
+              id="mobile-header-search"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onFocus={() => {
+                if (suggestions.length > 0) setOpen(true);
+              }}
+              placeholder="Search keyboards, walnut, DAC..."
+              className="h-9 w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+            />
+          </form>
+          {searchDropdown}
         </div>
       </div>
     </header>

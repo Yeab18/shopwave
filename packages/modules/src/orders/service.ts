@@ -1,7 +1,12 @@
 import { OrderStatus, Prisma, prisma } from '@shopwave/db';
 import { AppError, type CursorPage } from '@shopwave/shared';
 import { z } from 'zod';
-import { requireAuth, requireOwnership, type AuthSession } from '../identity/index.js';
+import {
+  requireAuth,
+  requireOwnership,
+  requireRole,
+  type AuthSession,
+} from '../identity/index.js';
 import { assertOrderTransition } from './state-machine.js';
 
 export interface CheckoutLineSnapshot {
@@ -337,4 +342,86 @@ export async function transitionOrderStatusTx(
   });
 
   return updated;
+}
+
+export const adminTransitionOrderSchema = z.object({
+  status: z.enum([
+    'pending',
+    'paid',
+    'processing',
+    'shipped',
+    'delivered',
+    'cancelled',
+    'refunded',
+  ]),
+  reason: z.string().trim().max(240).optional(),
+});
+
+export async function adminListOrders(
+  session: AuthSession | null,
+  params?: { status?: OrderStatus; limit?: number; cursor?: string },
+): Promise<CursorPage<OrderSummaryDto>> {
+  requireRole(session, ['admin', 'super_admin']);
+  const limit = Math.min(Math.max(params?.limit ?? 25, 1), 100);
+
+  const orders = await prisma.order.findMany({
+    where: {
+      ...(params?.status ? { status: params.status } : {}),
+    },
+    orderBy: [{ placedAt: 'desc' }, { id: 'desc' }],
+    take: limit + 1,
+    ...(params?.cursor ? { cursor: { id: params.cursor }, skip: 1 } : {}),
+    include: {
+      items: { select: { quantity: true } },
+    },
+  });
+
+  const hasMore = orders.length > limit;
+  const pageItems = orders.slice(0, limit);
+
+  return {
+    items: pageItems.map((o) => ({
+      id: o.id,
+      number: o.number,
+      status: o.status,
+      email: o.email,
+      subtotalCents: o.subtotalCents,
+      discountCents: o.discountCents,
+      taxCents: o.taxCents,
+      shippingCents: o.shippingCents,
+      totalCents: o.totalCents,
+      currency: o.currency,
+      placedAt: o.placedAt.toISOString(),
+      itemCount: o.items.reduce((sum, i) => sum + i.quantity, 0),
+    })),
+    nextCursor: hasMore ? (pageItems[pageItems.length - 1]?.id ?? null) : null,
+  };
+}
+
+export async function adminTransitionOrderStatus(
+  session: AuthSession | null,
+  orderId: string,
+  rawInput: z.input<typeof adminTransitionOrderSchema>,
+  requestId?: string,
+) {
+  const authed = requireRole(session, ['admin', 'super_admin']);
+  const parsed = adminTransitionOrderSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    throw new AppError(
+      'BAD_REQUEST',
+      'Invalid order status transition payload',
+      400,
+      parsed.error.flatten().fieldErrors,
+    );
+  }
+
+  return prisma.$transaction((tx) =>
+    transitionOrderStatusTx(tx, {
+      orderId,
+      toState: parsed.data.status as OrderStatus,
+      actorId: authed.user.id,
+      reason: parsed.data.reason ?? `Admin transitioned to ${parsed.data.status}`,
+      requestId,
+    }),
+  );
 }

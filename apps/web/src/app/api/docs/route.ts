@@ -236,6 +236,42 @@ const openApiSpec = {
         responses: { '200': { description: 'Order detail' }, '403': { description: 'Forbidden' } },
       },
     },
+    '/admin/metrics': {
+      get: {
+        summary: 'Admin dashboard KPIs, conversion funnel, top products, most-wishlisted',
+        tags: ['Admin'],
+        responses: { '200': { description: 'Dashboard metrics' }, '403': { description: 'Forbidden' } },
+      },
+    },
+    '/admin/products': {
+      get: { summary: 'List all catalog products (admin)', tags: ['Admin'], responses: { '200': { description: 'Products' } } },
+      post: { summary: 'Create product with initial variant and inventory', tags: ['Admin'], responses: { '201': { description: 'Created' } } },
+    },
+    '/admin/products/{id}': {
+      patch: { summary: 'Update product, status, pricing, or soft delete', tags: ['Admin'], responses: { '200': { description: 'Updated' } } },
+    },
+    '/admin/inventory': {
+      get: { summary: 'List inventory levels and low-stock alerts', tags: ['Admin'], responses: { '200': { description: 'Inventory list' } } },
+    },
+    '/admin/inventory/{variantId}/adjust': {
+      post: { summary: 'Atomically adjust stock with reason and audit log', tags: ['Admin'], responses: { '200': { description: 'Adjusted' } } },
+    },
+    '/admin/orders': {
+      get: { summary: 'List all orders with status filter', tags: ['Admin'], responses: { '200': { description: 'Order queue' } } },
+    },
+    '/admin/orders/{id}/status': {
+      patch: { summary: 'Transition order state via state machine', tags: ['Admin'], responses: { '200': { description: 'Transitioned' } } },
+    },
+    '/admin/orders/{id}/refund': {
+      post: { summary: 'Refund order via Stripe and record audit trail', tags: ['Admin'], responses: { '200': { description: 'Refunded' } } },
+    },
+    '/admin/discounts': {
+      get: { summary: 'List promo codes', tags: ['Admin'], responses: { '200': { description: 'Discounts' } } },
+      post: { summary: 'Create promo code', tags: ['Admin'], responses: { '201': { description: 'Created' } } },
+    },
+    '/admin/audit-logs': {
+      get: { summary: 'Query append-only admin audit log', tags: ['Admin'], responses: { '200': { description: 'Audit logs' } } },
+    },
   },
 };
 

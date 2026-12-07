@@ -9,6 +9,16 @@ export {
   suggestCatalog,
 } from './service.js';
 
+export {
+  adminListProducts,
+  adminCreateProduct,
+  adminUpdateProduct,
+  adminCreateCategory,
+  adminCreateProductSchema,
+  adminUpdateProductSchema,
+  adminCreateCategorySchema,
+} from './admin-service.js';
+
 export { buildCategoryTree, collectDescendantCategoryIds } from './tree.js';
 export { encodeCatalogCursor, decodeCatalogCursor } from './cursor.js';
 

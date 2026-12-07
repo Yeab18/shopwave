@@ -98,6 +98,24 @@ export default function AccountPage() {
                   View orders →
                 </Link>
               </Card>
+
+              {user.role === 'admin' || user.role === 'super_admin' ? (
+                <Card className="p-4 sm:col-span-2 border-[var(--accent-primary)]/30">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-primary)]">
+                    Operations Console
+                  </p>
+                  <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                    Manage products, stock adjustments, order fulfillment,
+                    refunds, and audit logs.
+                  </p>
+                  <Link
+                    href="/admin"
+                    className="mt-2 inline-block font-mono text-xs font-medium text-[var(--accent-primary)] hover:underline"
+                  >
+                    Open Admin Console →
+                  </Link>
+                </Card>
+              ) : null}
             </div>
           </Card>
         )}

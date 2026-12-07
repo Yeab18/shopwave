@@ -5,6 +5,8 @@ export {
   handleStripeEvent,
   verifyAndHandleStripeWebhook,
   confirmTestModeCheckout,
+  adminRefundOrder,
+  adminRefundOrderSchema,
   type CreatedIntentResult,
 } from './service.js';
 
