@@ -295,16 +295,18 @@ export default function CartPage() {
                   </div>
                 </dl>
 
-                <Button
-                  variant="primary"
-                  size="lg"
-                  className="w-full"
-                  disabled={cart.hasBlockingIssues}
-                >
-                  {cart.hasBlockingIssues
-                    ? 'Resolve Stock Issues First'
-                    : 'Proceed to Checkout (Phase 3 Stripe)'}
-                </Button>
+                {cart.hasBlockingIssues ? (
+                  <Button variant="primary" size="lg" className="w-full" disabled>
+                    Resolve Stock Issues First
+                  </Button>
+                ) : (
+                  <Link
+                    href="/checkout"
+                    className="inline-flex h-11 w-full items-center justify-center rounded-md bg-[var(--accent-primary)] px-6 text-sm font-medium text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)]"
+                  >
+                    Proceed to Checkout →
+                  </Link>
+                )}
               </Card>
             </aside>
           </div>

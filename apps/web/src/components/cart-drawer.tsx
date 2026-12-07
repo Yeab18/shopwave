@@ -278,7 +278,7 @@ export function CartDrawer() {
                 View Full Cart
               </Link>
               <Link
-                href="/cart"
+                href="/checkout"
                 onClick={() => setDrawerOpen(false)}
                 className="inline-flex h-10 items-center justify-center rounded-md bg-[var(--accent-primary)] text-xs font-medium text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)]"
               >
